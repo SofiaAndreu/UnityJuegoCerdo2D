@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class Player : MonoBehaviour
 {
@@ -17,6 +18,10 @@ public class Player : MonoBehaviour
 
     //Animaciones personaje 
     private Animator animator;
+
+    //Contador de Fresas
+    private int raspberrys;
+    public TMP_Text TextBerry;
 
     void Start()
     {
@@ -52,6 +57,8 @@ public class Player : MonoBehaviour
         if (collision.transform.CompareTag("Raspberry"))
         {
             Destroy(collision.gameObject);
+            raspberrys++;
+            TextBerry.text = raspberrys.ToString();
         }
     }
 }
