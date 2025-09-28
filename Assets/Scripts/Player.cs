@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
@@ -59,6 +60,12 @@ public class Player : MonoBehaviour
             Destroy(collision.gameObject);
             raspberrys++;
             TextBerry.text = raspberrys.ToString();
+        }
+
+        //Si Player toca los Spikes se reinicia la escena
+        if (collision.transform.CompareTag("Spikes"))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
 }
