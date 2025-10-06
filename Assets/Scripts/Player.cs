@@ -1,13 +1,14 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+using Unity.VisualScripting;
 
 public class Player : MonoBehaviour
 {
     //config. movimiento
     public float speed = 5;
     private Rigidbody2D rb2D;
-    private float move; 
+    private float move;
     //config. salto
     public float jumpForce = 4;
     private bool isGrounded;
@@ -20,19 +21,29 @@ public class Player : MonoBehaviour
     private int raspberrys;
     public TMP_Text TextBerry;
 
+    //Ref. a HealthManager
+    private HealthManager healthManager;
+    //Evitar daño continuo - margen
+    private bool isInvulnerable = false;
+    public float invulnerabilityTime = 1f;
+
     void Start()
     {
-        rb2D = GetComponent<Rigidbody2D>();   
+        rb2D = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+
+        //busca healthManager en scene
+        healthManager = FindFirstObjectByType<HealthManager>();
+
     }
     // Update is called once per frame
     void Update()
     {
         move = Input.GetAxisRaw("Horizontal");
-        rb2D.linearVelocity = new Vector2(move*speed, rb2D.linearVelocity.y);
+        rb2D.linearVelocity = new Vector2(move * speed, rb2D.linearVelocity.y);
 
         if (move != 0)
-        transform.localScale = new Vector3(Mathf.Sign(move),1,1);
+            transform.localScale = new Vector3(Mathf.Sign(move), 1, 1);
 
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
@@ -50,7 +61,7 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        //
+        //RECOLECTOR FRESAS
         if (collision.transform.CompareTag("Raspberry"))
         {
             Destroy(collision.gameObject);
@@ -58,11 +69,18 @@ public class Player : MonoBehaviour
             TextBerry.text = raspberrys.ToString();
         }
 
-        //Si Player toca los Spikes se reinicia la escena
-        if (collision.transform.CompareTag("Spikes"))
+        //Si Player toca los Spikes quita hearts
+        if (collision.transform.CompareTag("Spikes") && !isInvulnerable)
+        {
+            RestarVida();
+        }
+
+        //Si cae al vacio (DeathZone) -> SE REINICIA
+        if (collision.transform.CompareTag("DeathZone"))
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
+        
         //animacion salto-barril
         if (collision.transform.CompareTag("Barrel"))
         {
@@ -81,5 +99,54 @@ public class Player : MonoBehaviour
             Destroy(collision.gameObject, 0.9f);
 
         }
+    }
+
+    //FUNCION DAÑO/QUITAR VIDA
+    private void RestarVida()
+    {
+        if (healthManager != null)
+        {
+            healthManager.health--;
+
+            //Verificar si vidas = 0
+            if (healthManager.health <= 0)
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            }
+            else //invulnerabilidad temporal
+            {
+                StartCoroutine(InvulnerabilityCoroutine());
+            } //
+        }
+        else
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
+
+    //INVULNERABILIDAD TEMPORAL
+    private System.Collections.IEnumerator InvulnerabilityCoroutine()
+    {
+        isInvulnerable = true;
+
+        //Hacer que el PLAYER parpadee
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer != null)
+        {
+            float elapsedTime = 0f;
+
+            while (elapsedTime < invulnerabilityTime)
+            {
+                spriteRenderer.enabled = !spriteRenderer.enabled;
+                yield return new WaitForSeconds(0.1f);
+                elapsedTime += 0.1f;
+            }
+            spriteRenderer.enabled = true;
+        }
+        else
+        {
+            yield return new WaitForSeconds(invulnerabilityTime);
+        }
+        isInvulnerable = false;
     }
 }
