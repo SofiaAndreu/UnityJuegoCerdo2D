@@ -9,6 +9,7 @@ TagManager:
   - Spikes
   - Barrel
   - DeathZone
+  - NextLevel
   layers:
   - Default
   - TransparentFX
