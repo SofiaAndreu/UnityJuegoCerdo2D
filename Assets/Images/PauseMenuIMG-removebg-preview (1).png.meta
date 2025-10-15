@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 1acd52eda507a3943a8b340fa4e7a43a
+guid: a50f6617b85857b4c8f6e63410e1349c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -898522809887480207
-    second: NES - Super Mario Bros. - Stages - World 8-2_0
+      213: -553915890723572839
+    second: PauseMenuIMG-removebg-preview (1)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: NES - Super Mario Bros. - Stages - World 8-2_0
+      name: PauseMenuIMG-removebg-preview (1)_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 3664
-        height: 480
+        x: 144
+        y: 43
+        width: 281
+        height: 321
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1762216d34ec783f0800000000000000
-      internalID: -898522809887480207
+      spriteID: 9933af1ae681058f0800000000000000
+      internalID: -553915890723572839
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      NES - Super Mario Bros. - Stages - World 8-2_0: -898522809887480207
+      PauseMenuIMG-removebg-preview (1)_0: -553915890723572839
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
