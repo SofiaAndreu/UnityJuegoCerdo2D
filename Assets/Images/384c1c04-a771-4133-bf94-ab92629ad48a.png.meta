@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a50f6617b85857b4c8f6e63410e1349c
+guid: c7154a5677cd6534cbb41e21a16c3852
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -553915890723572839
-    second: PauseMenuIMG-removebg-preview (1)_0
+      213: 6854350773007288243
+    second: 384c1c04-a771-4133-bf94-ab92629ad48a_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: PauseMenuIMG-removebg-preview (1)_0
+      name: 384c1c04-a771-4133-bf94-ab92629ad48a_0
       rect:
         serializedVersion: 2
-        x: 144
-        y: 43
-        width: 281
-        height: 321
+        x: 0
+        y: 0
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9933af1ae681058f0800000000000000
-      internalID: -553915890723572839
+      spriteID: 3b7060f46bb8f1f50800000000000000
+      internalID: 6854350773007288243
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      PauseMenuIMG-removebg-preview (1)_0: -553915890723572839
+      384c1c04-a771-4133-bf94-ab92629ad48a_0: 6854350773007288243
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
