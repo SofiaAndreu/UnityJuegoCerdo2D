@@ -4309,7 +4309,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 8.799988, y: -8.699997}
+  m_AnchoredPosition: {x: 8.799988, y: -8.700012}
   m_SizeDelta: {x: 40, y: 38}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &753545916
@@ -5360,7 +5360,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5887531bcedcf6b4ea2afbb1d06ddb21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
-  nombreScene: ScenePre-Level2
+  nombreSiguienteScene: Level1Ending
+  esperarParaCambio: 0
+  tiempoEspera: 1
 --- !u!4 &1173492595 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3013748748120897764, guid: 8dc60b9d9cab3e44fac5bd5c2df91561, type: 3}
@@ -6568,7 +6570,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2.7000122, y: -8.699997}
+  m_AnchoredPosition: {x: -2.7000122, y: -8.700012}
   m_SizeDelta: {x: 123.1322, y: 50}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &2032487658
@@ -6949,7 +6951,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 698611826413597402, guid: 58fe885fe2acdd242900f2879f00b4fd, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.287
+      value: -0.305
       objectReference: {fileID: 0}
     - target: {fileID: 698611826413597402, guid: 58fe885fe2acdd242900f2879f00b4fd, type: 3}
       propertyPath: m_LocalPosition.z
