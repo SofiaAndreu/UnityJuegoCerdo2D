@@ -12,15 +12,21 @@ EditorBuildSettings:
     path: Assets/Scenes/Level1.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
+    path: Assets/Scenes/Level1To2.unity
+    guid: 000c5513c8e5d2d419c899e9f22d8993
+  - enabled: 1
+    path: Assets/Scenes/Level1Ending 1.unity
+    guid: 6917c5bb990f46c4496ec437db07c7d0
+  - enabled: 0
     path: Assets/Scenes/Level1Ending.unity
     guid: 8a3937ff8527dcf45860d53c2e0a8042
   - enabled: 1
     path: Assets/Scenes/Level2.unity
     guid: b1a50e0e915272e4fa5eeb98527ca374
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Level2-PostTransition.unity
     guid: a00f0b058638af14d929271d9ca5336f
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Level3-Final.unity
     guid: 815a0a17304be07488dc68ac0551cdcb
   m_configObjects:
