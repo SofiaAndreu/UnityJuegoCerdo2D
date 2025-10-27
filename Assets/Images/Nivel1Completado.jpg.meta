@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 344689dc1d8095443ad2be377e6c1a73
+guid: 01fffc62efe08944ca0a755b339af14f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1387086223428100196
-    second: MainmenuBackground_0
+      213: -4392942267659929535
+    second: Nivel1Completado_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MainmenuBackground_0
+      name: Nivel1Completado_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 626
-        height: 469
+        width: 1024
+        height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4602544329bef3310800000000000000
-      internalID: 1387086223428100196
+      spriteID: 148b45948422903c0800000000000000
+      internalID: -4392942267659929535
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      MainmenuBackground_0: 1387086223428100196
+      Nivel1Completado_0: -4392942267659929535
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
