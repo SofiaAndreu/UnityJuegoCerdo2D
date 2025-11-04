@@ -6164,7 +6164,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: df2dc1b0834844d4cb8873fa6f56ff2f, type: 3}
       propertyPath: m_SortingOrder
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: df2dc1b0834844d4cb8873fa6f56ff2f, type: 3}
       propertyPath: m_LocalPosition.x
