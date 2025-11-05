@@ -29,7 +29,7 @@ public class Mainmenu : MonoBehaviour
     //JUGAR
     public void PlayGame()
     {
-        SceneManager.LoadScene("Level1");
+        SceneManager.LoadScene("Level0");
     }
 
 }

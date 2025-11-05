@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 4d1fead63df7a004585af9c175e1319c
+guid: b13b9776a23bb9c439725e84261a1117
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2468656577397960656
-    second: ChatGPT Image 27 oct 2025, 18_17_04_0
+      213: -1190072999319565343
+    second: Nivel2Completado_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -100,12 +100,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ChatGPT Image 27 oct 2025, 18_17_04_0
+      name: Nivel2Completado_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1024
+        width: 1536
         height: 1024
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 03053cf1ce19dbdd0800000000000000
-      internalID: -2468656577397960656
+      spriteID: 1eb06c299e20c7fe0800000000000000
+      internalID: -1190072999319565343
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ChatGPT Image 27 oct 2025, 18_17_04_0: -2468656577397960656
+      Nivel2Completado_0: -1190072999319565343
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

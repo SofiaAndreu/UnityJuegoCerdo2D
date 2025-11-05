@@ -8674,10 +8674,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5887531bcedcf6b4ea2afbb1d06ddb21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FinalSceneChanger
-  nombreSiguienteScene: Level2
+  nombreSiguienteScene: Level2Prueba
+  pantallaCompletado: {fileID: 1922070179}
   tiempoAntesDePantalla: 1
   tiempoMostrarPantalla: 5
-  pantallaCompletado: {fileID: 1922070179}
+  canvasJuego: {fileID: 1407761055}
 --- !u!61 &1823016896
 BoxCollider2D:
   m_ObjectHideFlags: 0
