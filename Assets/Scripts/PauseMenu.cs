@@ -1,59 +1,59 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+//SCRIPT PauseMenu - Sistema de pausa durante la ejecución del juego 
 public class PauseMenu : MonoBehaviour
 {
-    [SerializeField] GameObject pauseMenu;
-    private bool isPaused = false;
+    [SerializeField] GameObject pauseMenu; // Referencia al panel UI de pausa
+    private bool isPaused = false; // Estado actual de pausa (inactivo por defecto)
 
     void Update()
     {
-        //Cuando se pulsa "ESC" 
-        if (Input.GetKeyDown(KeyCode.Escape))
+        // DETECCIÓN DE TECLA ESC PARA PAUSAR/DESPAUSAR
+        if (Input.GetKeyDown(KeyCode.Escape)) // Cuando se presiona ESC
         {
-            if (isPaused)
+            if (isPaused) //Si ya está pausado
             {
-                Resume();
+                ResumeGame(); //Reanudar
             }
-            else
+            else //Si no está pausado
             {
-                Pause();
+                PauseGame();  //Pausar
             }
         }
     }
 
-    //PAUSA
-    public void Pause()
+    // FUNCIÓN PARA PAUSAR EL JUEGO - Muestra el menú y congela el tiempo.
+    public void PauseGame()
     {
-        pauseMenu.SetActive(true);
-        Time.timeScale = 0f;
-        isPaused = true;
+        pauseMenu.SetActive(true); // Muestra el menú de pausa
+        Time.timeScale = 0f; // Congela el tiempo del juego (pausa física y animaciones)
+        isPaused = true; // Actualiza estado
     }
 
-    //IR A HOME (INICIO)
-    public void OpenHome()
+    // BOTÓN "VOLVER" - Reanudar juego (misma función que ESC pero con click en boton asignado)
+    public void ResumeGame()
     {
-        SceneManager.LoadScene("MainMenu");
+        pauseMenu.SetActive(false); // Oculta menú de pausa
+        Time.timeScale = 1f; // Restaura tiempo normal del juego
+        isPaused = false; //Actualiza estado
     }
 
-    //VOLVER AL JUEGO
-    public void Resume()
+    // BOTÓN "HOME" - Ir al menú principal (como en CreditsManager)
+    public void GoToMainMenu()
     {
-        pauseMenu.SetActive(false);
-        Time.timeScale = 1f;
-        isPaused = false;
+        Time.timeScale = 1f; //Restaurar tiempo antes de cambiar escena
+        SceneManager.LoadScene("MainMenu"); //Carga escena del menú principal
     }
 
-    //AJUSTES/OPCIONES
-    public void OpenOptions()
+    // BOTÓN "SALIR" - Cerrar aplicación
+    public void QuitGame()
     {
-        SceneManager.LoadScene("");
+        #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false; //Detiene juego en editor Unity
+        #else
+            Application.Quit(); //Cierra la aplicación en versión final
+        #endif
     }
-    
-    //SALIR
-     public void QuitGame()
-    {
-        Application.Quit();
-    }
-
 }

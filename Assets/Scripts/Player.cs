@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
 
-//SCRIPT Player - Jugador
+//SCRIPT Player - Controla todo el comportamiento del personaje jugador
 public class Player : MonoBehaviour
 {
     // -- Config. MOVIMIENTO --

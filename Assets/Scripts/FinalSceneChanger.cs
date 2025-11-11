@@ -1,83 +1,61 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+//SCRIPT FinalSceneChanger - Controla la transición entre escenas al completar un nivel
 public class FinalSceneChanger : MonoBehaviour
 {
-    [SerializeField] private string nombreSiguienteScene = "Level3Final";
-    [SerializeField] private GameObject pantallaCompletado;
-    [SerializeField] private float tiempoAntesDePantalla = 1f;
-    [SerializeField] private float tiempoMostrarPantalla = 3f;
+    [SerializeField] private string nombreSiguienteScene = "Level3Final"; //Nombre de la siguiente escena a cargar.
+    [SerializeField] private GameObject pantallaCompletado; //Panel que muestra la imagen  de "Nivel Completado".
+    [SerializeField] private float tiempoAntesDePantalla = 1f; //Tiempo de espera antes de mostrar el panel anterior ("pantallaCompletado")
+    [SerializeField] private float tiempoMostrarPantalla = 3f; //Tiempo en el que se muestra el panel ("pantallaCompletado").
     
-    //Referencia al Canvas del juego
-    [SerializeField] private GameObject canvasJuego;
+    [SerializeField] private GameObject canvasJuego; //Canvas principal que contiene el panel (oculto inicialmente).
 
     private void Start()
     {
-        Debug.Log("Script FinalSceneChanger iniciado en: " + gameObject.name);
+        //Asegurar que la "pantallaCompletado" está oculta inicialmente.
         if (pantallaCompletado != null)
             pantallaCompletado.SetActive(false);
-            
-        //Si no se asignó canvasJuego, buscarlo automáticamente
-        if (canvasJuego == null)
-        {
-            canvasJuego = GameObject.FindGameObjectWithTag("GameCanvas");
-            if (canvasJuego != null)
-                Debug.Log("Canvas del juego encontrado automáticamente");
-        }
     }
 
+    //Verificar cuando un objeto entra en el trigger.
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("Trigger activado por: " + collision.gameObject.name);
-        
+        //Verificar que es el "Player"
         if (collision.CompareTag("Player"))
         {
-            Debug.Log("PLAYER detectado - Iniciando secuencia...");
-            Invoke("MostrarPantalla", tiempoAntesDePantalla);
+            Invoke("MostrarPantalla", tiempoAntesDePantalla); //Esperar tiempo establecido y a continuación mostrar la pantalla.
         }
     }
 
+    //ACTIVACIÓN DE pantallaCompletado
     private void MostrarPantalla()
     {
-        Debug.Log("Mostrando pantalla de completado");
-        
-        //Desactivar Canvas del juego
+        //Se oculta la interfaz de vidas y recolector/contador 
         if (canvasJuego != null)
         {
             canvasJuego.SetActive(false);
-            Debug.Log("Canvas del juego desactivado");
         }
         
-        if (pantallaCompletado != null)
-        {
-            pantallaCompletado.SetActive(true);
-            Debug.Log("Pantalla completado activada");
-        }
-        else
-        {
-            Debug.LogError("No hay pantalla asignada!");
-        }
-        
+        //Mostrar la pantalla con la imagen de "Nivel Completado" 
+        pantallaCompletado.SetActive(true);
+
+        //Programar el cambio de escena despues de mostrar la pantalla
         Invoke("CambiarEscena", tiempoMostrarPantalla);
     }
 
+    //CAMBIO DE ESCENA
     private void CambiarEscena()
-    {
-        Debug.Log("Cambiando a escena: " + nombreSiguienteScene);
-        
-        //Reactivar Canvas por si acaso (aunque se destruirá)
-        if (canvasJuego != null)
-            canvasJuego.SetActive(true);
-            
-        SceneManager.LoadScene(nombreSiguienteScene);
+    {  
+        SceneManager.LoadScene(nombreSiguienteScene); //Carga la escena siguiente especificada en el inspector (según el nivel).
     }
 
     private void Update()
     {
-        if (pantallaCompletado != null && pantallaCompletado.activeInHierarchy && Input.GetMouseButtonDown(0))
+        //Permitir el salto/omisión de la pantalla "Nivel Completado"
+        if (pantallaCompletado != null && pantallaCompletado.activeInHierarchy && Input.GetMouseButtonDown(0)) //Al hacer click con la pantalla activa
         {
-            Debug.Log("Salto manual detectado");
-            CambiarEscena();
+            CambiarEscena(); //cambia la escena directamente
         }
     }
 }

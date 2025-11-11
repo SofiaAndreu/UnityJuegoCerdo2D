@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 31c16c16790e6f142bb940e120407040
+guid: d47a42abf47946444a1d409af2575ce8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6252209948196140643
-    second: IMG_4332_0
+      213: 3677662195366860638
+    second: FinJuego_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IMG_4332_0
+      name: FinJuego_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 735
-        height: 490
+        width: 1920
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d990b908d20bb39a0800000000000000
-      internalID: -6252209948196140643
+      spriteID: e5799b6184ea90330800000000000000
+      internalID: 3677662195366860638
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      IMG_4332_0: -6252209948196140643
+      FinJuego_0: 3677662195366860638
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
