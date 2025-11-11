@@ -45,6 +45,7 @@ public class Player : MonoBehaviour
     //INPUT Y MOVIMIENTO
     void Update()
     {
+        //Sistema de movimiento horizontal
         move = Input.GetAxisRaw("Horizontal"); //input horizontal (A/D o <-/->)
         rb2D.linearVelocity = new Vector2(move * speed, rb2D.linearVelocity.y);
 
